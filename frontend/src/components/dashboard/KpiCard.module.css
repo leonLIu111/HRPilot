@@ -1,0 +1,98 @@
+.card {
+  position: relative;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--duration-base) var(--ease-out),
+              border-color var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--tone-color, var(--color-brand-500));
+  opacity: 0.6;
+}
+
+.tone-brand   { --tone-color: #1B7F5C; --tone-soft: #ECFDF5; }
+.tone-mint    { --tone-color: #0EA5E9; --tone-soft: #E0F2FE; }
+.tone-info    { --tone-color: #6366F1; --tone-soft: #EEF2FF; }
+.tone-warning { --tone-color: #C58A26; --tone-soft: #FEF3C7; }
+.tone-success { --tone-color: #1B7F5C; --tone-soft: #ECFDF5; }
+.tone-danger  { --tone-color: #B04343; --tone-soft: #FEE2E2; }
+
+.card:hover {
+  box-shadow: var(--shadow-elevated);
+  border-color: var(--color-border);
+  transform: translateY(-1px);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.label {
+  font-size: 12px;
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.04em;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--tone-soft, var(--color-brand-50));
+  color: var(--tone-color, var(--color-brand-500));
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.iconWrap :global(svg) {
+  fill: currentColor;
+}
+
+.valueRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: var(--space-2);
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: var(--fw-bold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  font-size: 14px;
+  font-weight: var(--fw-medium);
+  color: var(--color-text-secondary);
+}
+
+.delta {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  min-height: 18px;
+  line-height: 1.5;
+}

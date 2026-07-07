@@ -1,0 +1,92 @@
+.drawer :global(.ant-drawer-body) {
+  background: var(--color-bg-page);
+}
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.candidateBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.candidateName {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+}
+
+.candidateMeta {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.spacer {
+  height: 1px;
+  background: var(--color-border-soft);
+  margin: 4px 0;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: -0.005em;
+}
+
+.sectionDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dotBrand {
+  background: var(--color-brand-500);
+}
+
+.dotWarning {
+  background: var(--color-warning);
+}
+
+.radarWrap {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+@media (max-width: 1280px) {
+  .twoCol {
+    grid-template-columns: 1fr;
+  }
+}

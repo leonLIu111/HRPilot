@@ -1,0 +1,62 @@
+spring:
+  profiles:
+    active: dev
+  application:
+    name: miaopin-backend
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+  # Phase 12A: DashScope starter 所有 auto-config 默认全部 exclude；它们在 API Key 为空时启动就会 fail-fast。
+  # 本阶段目标只是基础设施 + Provider Bean 切换，并不真正调用 ChatModel，所以排除避免 mock 模式启动失败。
+  # Phase 12B 真正调 ChatModel 时，再通过 spring.autoconfigure.include 加上 DashScopeChatAutoConfiguration。
+  autoconfigure:
+    exclude:
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeChatAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeAgentAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeImageAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeAudioSpeechAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeAudioTranscriptionAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeRerankAutoConfiguration
+      - com.alibaba.cloud.ai.autoconfigure.dashscope.DashScopeEmbeddingAutoConfiguration
+  ai:
+    dashscope:
+      # Phase 12A: API Key 必须来自环境变量，绝无明文默认值；
+      # provider=mock 时不强校验；provider=deepseek 时启动期校验非空。
+      api-key: ${AI_DASHSCOPE_API_KEY:}
+      chat:
+        options:
+          # Phase 12A: 默认 deepseek-v3 仅作本地演示；
+          # 生产环境必须通过 MIAOPIN_AI_DEEPSEEK_MODEL 环境变量覆盖；Java 代码不写死模型名。
+          model: ${MIAOPIN_AI_DEEPSEEK_MODEL:deepseek-v3}
+
+miaopin:
+  version: 0.1.0
+  ai:
+    # Phase 12A: AI Provider 切换。
+    # mock（默认 / 无 Key 也能跑）| deepseek（必须 AI_DASHSCOPE_API_KEY）
+    provider: ${MIAOPIN_AI_PROVIDER:mock}
+    # 运行期失败 / 超时 / 解析错是否降级 Mock。仅运行期生效；不会反向让 deepseek 静默走 mock。
+    fallback-to-mock: ${MIAOPIN_AI_FALLBACK:true}
+    # 单次 LLM 调用超时（秒）。仅 deepseek 模式生效。
+    timeout-seconds: ${MIAOPIN_AI_TIMEOUT:30}
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized

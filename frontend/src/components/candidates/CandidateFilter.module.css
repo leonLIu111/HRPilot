@@ -1,0 +1,19 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  flex-wrap: wrap;
+}
+
+.keyword { width: 280px; }
+.select { width: 180px; }
+
+@media (max-width: 960px) {
+  .keyword { width: 100%; }
+  .select { width: calc(50% - 6px); }
+}

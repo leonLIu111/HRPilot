@@ -1,0 +1,147 @@
+.body {
+  margin-top: 24px;
+}
+
+.banner {
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  background: var(--color-brand-50);
+  border: 1px solid var(--color-brand-100);
+  border-radius: var(--radius-lg);
+}
+
+.bannerLeft { min-width: 0; }
+
+.bannerTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-brand-700);
+  margin-bottom: 4px;
+}
+
+.bannerDesc {
+  font-size: 13px;
+  color: var(--color-brand-600);
+  line-height: 1.55;
+}
+
+.bannerDesc code {
+  font-family: var(--font-mono);
+  background: rgba(46,125,91,.10);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.actionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding: 16px 20px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.actionBarRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.actionHint {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.actionHint strong {
+  color: var(--color-brand-600);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  padding: 60px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formSection {
+  padding: 24px 28px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.formSectionHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 16px;
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+}
+.row > * { flex: 1; }
+.flex2 { flex: 2 !important; }
+.flex1 { flex: 1 !important; }
+
+@media (max-width: 720px) {
+  .row { flex-direction: column; }
+}
+
+.tagSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tagSummaryGroup {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tagSummaryLabel {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  width: 80px;
+  flex-shrink: 0;
+  padding-top: 5px;
+}
+
+.tagSummaryList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tagSummaryTag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-brand-50);
+  color: var(--color-brand-700);
+  font-size: 13px;
+  font-weight: 500;
+}

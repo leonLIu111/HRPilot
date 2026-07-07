@@ -1,0 +1,135 @@
+/* AI秒聘 Design Tokens
+ * 视觉方向：editorial SaaS / light premium
+ * 品牌：鼠尾草绿 (#1B7F5C) + 暖白底 + 大留白 + 柔和阴影
+ * 与 PLAN_v1.1 §11 对齐（Phase 11 精修）
+ */
+
+:root {
+  /* ============ Color: Brand (sage emerald) ============ */
+  --color-brand-50:  #ECFDF5;
+  --color-brand-100: #D1FAE5;
+  --color-brand-200: #A7F3D0;
+  --color-brand-300: #6EE7B7;
+  --color-brand-400: #34D399;
+  --color-brand-500: #1B7F5C;
+  --color-brand-600: #136749;
+  --color-brand-700: #0E4F39;
+  --color-brand-800: #073A29;
+
+  /* ============ Color: Surface ============ */
+  --color-bg-page:        #F6F8F7;
+  --color-bg-card:        #FFFFFF;
+  --color-bg-elevated:    #FBFCFB;
+  --color-bg-subtle:      #F1F5F2;
+  --color-bg-tint:        #F0FDF4;
+
+  /* ============ Color: Text ============ */
+  --color-text-primary:   #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-tertiary:  #94A3B8;
+  --color-text-on-brand:  #FFFFFF;
+  --color-text-inverse:   #F8FAF9;
+  --color-text-link:      #136749;
+
+  /* ============ Color: Border ============ */
+  --color-border:         #E5EBE7;
+  --color-border-soft:    #EFF3F0;
+  --color-border-strong:  #C9D5CC;
+
+  /* ============ Color: Semantic ============ */
+  --color-success:        #1B7F5C;
+  --color-success-soft:   #ECFDF5;
+  --color-warning:        #C58A26;
+  --color-warning-soft:   #FEF3C7;
+  --color-danger:         #B04343;
+  --color-danger-soft:    #FEE2E2;
+  --color-info:           #2563EB;
+  --color-info-soft:      #DBEAFE;
+
+  /* ============ Color: AI accent (克制使用) ============ */
+  --color-ai:             #6366F1;
+  --color-ai-soft:        #EEF2FF;
+  --color-ai-tint:        #E0E7FF;
+
+  /* ============ Color: Landing (浅色高级 SaaS) ============ */
+  --color-landing-bg:     #FFFFFF;
+  --color-landing-bg-2:   #F0FDF4;
+  --color-landing-fg:     #0F172A;
+  --color-landing-muted:  #475569;
+  --color-landing-accent: #1B7F5C;
+
+  /* ============ Color: Chart palette (有序 6 色) ============ */
+  --chart-1: #1B7F5C;
+  --chart-2: #6366F1;
+  --chart-3: #F59E0B;
+  --chart-4: #0EA5E9;
+  --chart-5: #EC4899;
+  --chart-6: #94A3B8;
+
+  /* ============ Radius ============ */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --radius-pill: 999px;
+
+  /* ============ Shadow (更柔和) ============ */
+  --shadow-card:     0 1px 2px rgba(15,23,42,.04), 0 6px 20px rgba(15,23,42,.05);
+  --shadow-elevated: 0 1px 2px rgba(15,23,42,.05), 0 12px 32px rgba(15,23,42,.08);
+  --shadow-pop:      0 24px 56px rgba(15,23,42,.14);
+  --shadow-inset:    inset 0 0 0 1px var(--color-border-soft);
+  --shadow-brand:    0 8px 24px rgba(27,127,92,.18);
+
+  /* ============ Spacing ============ */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  32px;
+  --space-8:  40px;
+  --space-9:  48px;
+  --space-10: 64px;
+  --space-11: 80px;
+  --space-12: 96px;
+
+  /* ============ Typography ============ */
+  --font-display: 'Manrope', 'Inter', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --font-body:    'Inter', 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --fs-display-1: 64px;
+  --fs-display-2: 44px;
+  --fs-h1:        30px;
+  --fs-h2:        22px;
+  --fs-h3:        17px;
+  --fs-body:      14px;
+  --fs-small:     12px;
+
+  --lh-tight:  1.15;
+  --lh-snug:   1.4;
+  --lh-normal: 1.55;
+  --lh-loose:  1.7;
+
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold: 600;
+  --fw-bold:    700;
+
+  /* ============ Layout ============ */
+  --sidebar-width: 240px;
+  --sidebar-width-collapsed: 72px;
+  --header-height: 64px;
+  --page-max-width: 1440px;
+  --page-padding: 32px;
+
+  /* ============ Motion ============ */
+  --ease-out:   cubic-bezier(.16, 1, .3, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+}

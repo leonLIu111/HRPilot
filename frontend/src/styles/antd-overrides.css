@@ -1,0 +1,293 @@
+/* AI秒聘 · AntD 全局覆写
+ * Phase 11 精修：弱化默认 AntD 模板感，统一卡片 / 表格 / 按钮 / Tag / Drawer / Modal 视觉
+ */
+
+/* ============ Card ============ */
+.ant-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+.ant-card-head {
+  border-bottom: 1px solid var(--color-border-soft);
+  padding: 18px 24px;
+  min-height: 56px;
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-primary);
+}
+.ant-card-body {
+  padding: 24px;
+}
+.ant-card-bordered {
+  border-color: var(--color-border-soft);
+}
+
+/* ============ Table ============ */
+.ant-table-wrapper .ant-table {
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.ant-table-wrapper .ant-table-thead > tr > th {
+  background: transparent !important;
+  color: var(--color-text-tertiary);
+  font-weight: var(--fw-semibold);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--color-border-soft);
+  padding-block: 16px;
+  padding-inline: 16px;
+}
+.ant-table-wrapper .ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--color-border-soft);
+  padding-block: 16px;
+  padding-inline: 16px;
+  color: var(--color-text-primary);
+}
+.ant-table-wrapper .ant-table-tbody > tr:last-child > td {
+  border-bottom: none;
+}
+.ant-table-wrapper .ant-table-tbody > tr:hover:not(.ant-table-row-selected) > td {
+  background: var(--color-bg-tint) !important;
+}
+.ant-table-wrapper .ant-table-row-selected > td {
+  background: var(--color-brand-50) !important;
+}
+.ant-table-wrapper .ant-pagination {
+  margin-top: var(--space-6);
+}
+
+/* Empty */
+.ant-table-wrapper .ant-empty {
+  padding: var(--space-9) 0;
+}
+.ant-empty-description {
+  color: var(--color-text-tertiary);
+  font-size: 13px;
+}
+
+/* ============ Button ============ */
+.ant-btn {
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all var(--duration-base) var(--ease-out);
+}
+.ant-btn-primary {
+  background: var(--color-brand-500);
+  border-color: var(--color-brand-500);
+  box-shadow: 0 4px 12px rgba(27,127,92,.18);
+}
+.ant-btn-primary:hover {
+  background: var(--color-brand-600) !important;
+  border-color: var(--color-brand-600) !important;
+  box-shadow: 0 6px 16px rgba(27,127,92,.28);
+  transform: translateY(-1px);
+}
+.ant-btn-default {
+  background: var(--color-bg-card);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+.ant-btn-default:hover {
+  border-color: var(--color-brand-500);
+  color: var(--color-brand-600);
+}
+.ant-btn-text {
+  color: var(--color-text-secondary);
+}
+.ant-btn-text:hover {
+  background: var(--color-bg-subtle);
+  color: var(--color-brand-600);
+}
+.ant-btn-link {
+  color: var(--color-brand-600);
+  font-weight: 500;
+}
+
+/* ============ Tag ============ */
+.ant-tag {
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  line-height: 1.6;
+}
+
+/* ============ Drawer ============ */
+.ant-drawer-content-wrapper {
+  box-shadow: -16px 0 48px rgba(15,23,42,.08);
+}
+.ant-drawer-header {
+  border-bottom: 1px solid var(--color-border-soft);
+  padding: 22px 28px;
+}
+.ant-drawer-title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+.ant-drawer-body {
+  padding: 28px;
+}
+.ant-drawer-footer {
+  border-top: 1px solid var(--color-border-soft);
+  padding: 18px 28px;
+}
+
+/* ============ Modal ============ */
+.ant-modal-content {
+  border-radius: var(--radius-xl) !important;
+  box-shadow: var(--shadow-pop) !important;
+  overflow: hidden;
+}
+.ant-modal-header {
+  background: transparent;
+  border-bottom: 1px solid var(--color-border-soft);
+  padding: 22px 28px;
+  margin-bottom: 0;
+}
+.ant-modal-title {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+.ant-modal-body {
+  padding: 28px;
+}
+.ant-modal-footer {
+  border-top: 1px solid var(--color-border-soft);
+  padding: 18px 28px;
+}
+
+/* ============ Form ============ */
+.ant-form-item-label > label {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  font-size: 13px;
+}
+.ant-form-item-required::before {
+  color: var(--color-danger) !important;
+}
+
+/* ============ Input / Select ============ */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select-selector,
+.ant-picker {
+  border-radius: 10px !important;
+  transition: all var(--duration-base) var(--ease-out);
+}
+.ant-input:hover,
+.ant-input-affix-wrapper:hover,
+.ant-select:hover .ant-select-selector,
+.ant-picker:hover {
+  border-color: var(--color-brand-300) !important;
+}
+
+/* ============ Menu ============ */
+.ant-menu-light.ant-menu-root.ant-menu-inline {
+  background: transparent;
+  border-inline-end: 0 !important;
+}
+.ant-menu-light .ant-menu-item-selected {
+  font-weight: 600;
+}
+
+/* ============ Tooltip ============ */
+.ant-tooltip .ant-tooltip-inner {
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ============ Skeleton ============ */
+.ant-skeleton-content .ant-skeleton-title,
+.ant-skeleton-content .ant-skeleton-paragraph > li {
+  background: linear-gradient(90deg,
+    var(--color-bg-subtle) 0%,
+    var(--color-border-soft) 50%,
+    var(--color-bg-subtle) 100%);
+}
+
+/* ============ Layout / Header ============ */
+.ant-layout-header {
+  background: var(--color-bg-card);
+  border-bottom: 1px solid var(--color-border-soft);
+  box-shadow: 0 1px 0 rgba(15,23,42,.04);
+  height: var(--header-height);
+  padding-inline: var(--space-7);
+  display: flex;
+  align-items: center;
+}
+.ant-layout-sider {
+  background: var(--color-bg-card);
+  border-right: 1px solid var(--color-border-soft);
+}
+.ant-layout-content {
+  background: var(--color-bg-page);
+}
+
+/* ============ Pagination ============ */
+.ant-pagination .ant-pagination-item,
+.ant-pagination .ant-pagination-prev,
+.ant-pagination .ant-pagination-next {
+  border-radius: 8px;
+  border-color: var(--color-border-soft);
+  background: var(--color-bg-card);
+  transition: all var(--duration-base) var(--ease-out);
+}
+.ant-pagination .ant-pagination-item-active {
+  background: var(--color-brand-50);
+  border-color: var(--color-brand-500);
+}
+.ant-pagination .ant-pagination-item-active a {
+  color: var(--color-brand-700);
+  font-weight: 600;
+}
+
+/* ============ Statistic ============ */
+.ant-statistic-title {
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ant-statistic-content {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+}
+
+/* ============ Switch ============ */
+.ant-switch.ant-switch-checked {
+  background: var(--color-brand-500);
+}
+
+/* ============ Tabs ============ */
+.ant-tabs-top > .ant-tabs-nav::before {
+  border-bottom-color: var(--color-border-soft);
+}
+
+/* ============ Popover / Dropdown ============ */
+.ant-popover-inner,
+.ant-dropdown-menu {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-elevated) !important;
+  border: 1px solid var(--color-border-soft) !important;
+}
+
+/* ============ Scrollbar ============ */
+.ant-table-body::-webkit-scrollbar,
+.ant-drawer-body::-webkit-scrollbar,
+.ant-modal-body::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}

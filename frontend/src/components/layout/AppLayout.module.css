@@ -1,0 +1,19 @@
+.root {
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  background: var(--color-bg-page);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  background: var(--color-bg-page);
+}
+
+.content {
+  background: var(--color-bg-page);
+  min-height: calc(100vh - var(--header-height));
+}

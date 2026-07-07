@@ -1,0 +1,96 @@
+.root {
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: var(--color-bg-card);
+  border-right: 1px solid var(--color-border-soft);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 20px 18px;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.logoMark {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--color-brand-50);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: var(--fw-bold);
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+}
+
+.brandTagline {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand-500);
+  font-weight: var(--fw-semibold);
+}
+
+.nav {
+  flex: 1;
+  padding: 16px 0;
+  overflow-y: auto;
+}
+
+.navGroupLabel {
+  padding: 6px 22px 8px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  font-weight: var(--fw-semibold);
+}
+
+.menu {
+  border-inline-end: 0 !important;
+  background: transparent !important;
+}
+
+.footer {
+  padding: 16px 16px 20px;
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.tip {
+  background: var(--color-brand-50);
+  border: 1px solid var(--color-brand-100);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.tipTitle {
+  font-size: 12px;
+  font-weight: var(--fw-semibold);
+  color: var(--color-brand-700);
+  margin-bottom: 2px;
+}
+
+.tipDesc {
+  font-size: 11px;
+  color: var(--color-brand-600);
+  line-height: 1.5;
+}

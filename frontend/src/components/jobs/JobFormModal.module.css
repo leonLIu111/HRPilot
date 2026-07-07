@@ -1,0 +1,17 @@
+.modal :global(.ant-modal-content) {
+  padding: 28px 32px;
+  border-radius: var(--radius-lg);
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+}
+
+.row > * { flex: 1; }
+.flex2 { flex: 2 !important; }
+.flex1 { flex: 1 !important; }
+
+@media (max-width: 720px) {
+  .row { flex-direction: column; }
+}
