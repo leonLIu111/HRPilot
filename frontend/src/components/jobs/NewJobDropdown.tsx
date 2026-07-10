@@ -3,7 +3,11 @@ import { DownOutlined, PlusOutlined, ThunderboltOutlined, FileTextOutlined, User
 import { useNavigate } from 'react-router-dom';
 import type { MenuProps } from 'antd';
 
-export function NewJobDropdown() {
+interface NewJobDropdownProps {
+  onManualCreate: () => void;
+}
+
+export function NewJobDropdown({ onManualCreate }: NewJobDropdownProps) {
   const navigate = useNavigate();
 
   const items: MenuProps['items'] = [
@@ -30,6 +34,10 @@ export function NewJobDropdown() {
 
   const onClick: MenuProps['onClick'] = ({ key, domEvent }) => {
     domEvent?.stopPropagation();
+    if (key === 'manual') {
+      onManualCreate();
+      return;
+    }
     if (key === 'ai') navigate('/app/jobs/create-ai');
   };
 

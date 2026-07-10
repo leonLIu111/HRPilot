@@ -4,16 +4,14 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.miaopin.common.api.BatchIdsReq;
 import com.miaopin.common.api.PageR;
-import com.miaopin.common.enums.AiConclusionEnum;
-import com.miaopin.common.enums.AiGradeEnum;
-import com.miaopin.common.enums.AiReportStatusEnum;
 import com.miaopin.common.enums.CandidateInterviewStatusEnum;
-import com.miaopin.common.enums.RiskLevelEnum;
 import com.miaopin.common.exception.BizException;
 import com.miaopin.common.exception.ErrorCode;
+import com.miaopin.modules.ai.eval.EvaluationRequest;
+import com.miaopin.modules.ai.eval.EvaluationResult;
+import com.miaopin.modules.ai.service.AiEvaluationService;
 import com.miaopin.modules.ai_evaluation_report.entity.AiEvaluationReportEntity;
 import com.miaopin.modules.ai_evaluation_report.repository.AiEvaluationReportRepository;
-import com.miaopin.modules.ai.service.impl.MockReportComposer;
 import com.miaopin.modules.candidate.converter.CandidateConverter;
 import com.miaopin.modules.candidate.dto.CandidateCreateRequest;
 import com.miaopin.modules.candidate.dto.CandidateDetailResponse;
@@ -51,6 +49,8 @@ public class CandidateServiceImpl implements CandidateService {
     private final CandidateRepository candidateRepository;
     private final JobRepository jobRepository;
     private final AiEvaluationReportRepository aiEvaluationReportRepository;
+    /** Phase 12C: 由 Spring 注入 AiEvaluationService（Mock 或 DeepSeek 实现互斥）。 */
+    private final AiEvaluationService aiEvaluationService;
 
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
@@ -161,24 +161,31 @@ public class CandidateServiceImpl implements CandidateService {
             throw new BizException(ErrorCode.BIZ_ERROR,
                     "候选人未绑定目标岗位，无法评估: id=" + candidateId);
         }
+        JobEntity targetJob = jobRepository.findById(c.getTargetJobId()).orElse(null);
+
+        // Phase 12C: 评估逻辑下沉到 AiEvaluationService；本 Service 只负责
+        // 持久化 + 候选人 grade 状态更新。
+        EvaluationRequest req = new EvaluationRequest(
+                c.getId(),
+                c.getName(),
+                c.getContact(),
+                c.getAppliedJobName(),
+                c.getTargetJobId(),
+                targetJob == null ? null : targetJob.getName(),
+                targetJob == null ? null : (targetJob.getCategory() == null ? null
+                        : targetJob.getCategory().getCode()),
+                targetJob == null ? null : targetJob.getDescription(),
+                targetJob == null ? null : targetJob.getRequirement(),
+                // Phase 12C 暂不解析真实简历；resumeSummary 用空字符串，
+                // 由 AiPromptTemplate.SYSTEM_RULES / 内容安全规则兜底。
+                ""
+        );
+        EvaluationResult result = aiEvaluationService.evaluate(req);
 
         long seed = c.getId() ^ c.getTargetJobId();
-        AiGradeEnum grade = pickGrade(seed);
-        AiConclusionEnum conclusion = pickConclusion(seed);
-        RiskLevelEnum risk = pickRisk(seed);
-        int score = 50 + (int) (Math.abs(seed) % 41);
-        int matchRate = 55 + (int) (Math.abs(seed * 7) % 41);
-        int resumeCredibility = 60 + (int) (Math.abs(seed * 13) % 36);
-
         String reportNo = String.format("REP-%s-%06X",
                 LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE),
                 (int) (seed & 0xFFFFFF));
-
-        // Phase 8：使用 MockReportComposer 输出富结构化内容
-        JobEntity targetJob = jobRepository.findById(c.getTargetJobId()).orElse(null);
-        String radarJson = serializeRadar(MockReportComposer.composeRadar(seed));
-        String analysisJson = MockReportComposer
-                .composeAnalysisJson(c, targetJob, grade, conclusion, risk, seed);
 
         AiEvaluationReportEntity report = aiEvaluationReportRepository
                 .findFirstByCandidateIdAndJobIdOrderByCreatedAtDesc(c.getId(), c.getTargetJobId())
@@ -186,61 +193,40 @@ public class CandidateServiceImpl implements CandidateService {
         report.setReportNo(reportNo);
         report.setCandidateId(c.getId());
         report.setJobId(c.getTargetJobId());
-        report.setScore(score);
-        report.setGrade(grade);
-        report.setConclusion(conclusion);
-        report.setMatchRate(matchRate);
-        report.setResumeCredibility(resumeCredibility);
-        report.setRiskLevel(risk);
-        report.setRadarJson(radarJson);
-        report.setAnalysisJson(analysisJson);
-        report.setStatus(AiReportStatusEnum.SUCCESS);
-        report.setModelVersion("mock-v1");
+        report.setScore(result.score());
+        report.setGrade(result.grade());
+        report.setConclusion(result.conclusion());
+        report.setMatchRate(result.matchRate());
+        report.setResumeCredibility(result.resumeCredibility());
+        report.setRiskLevel(result.riskLevel());
+        report.setRadarJson(serializeRadar(result.radar()));
+        report.setAnalysisJson(result.analysisJson());
+        report.setStatus(result.status());
+        report.setModelVersion(result.modelVersion());
+        // Phase 12C 元信息字段
+        report.setAiProvider(result.aiProvider());
+        report.setAiModel(result.aiModel());
+        report.setAiGenerated(result.aiGenerated());
+        report.setFallbackUsed(result.fallbackUsed());
+        report.setNeedsHumanReview(result.needsHumanReview());
+        report.setAiErrorSummary(truncateErrorSummary(result.aiErrorSummary()));
         AiEvaluationReportEntity saved = aiEvaluationReportRepository.save(report);
 
-        c.setGrade(grade);
+        c.setGrade(result.grade());
         c.setInterviewStatus(CandidateInterviewStatusEnum.TO_EVALUATE);
         candidateRepository.save(c);
 
-        log.info("Candidate[{}] evaluation done -> report {} score={} grade={}",
-                c.getId(), saved.getReportNo(), score, grade);
+        log.info("Candidate[{}] evaluation done -> report {} provider={} model={} aiGenerated={} fallback={} needsHumanReview={}",
+                c.getId(), saved.getReportNo(),
+                saved.getAiProvider(), saved.getAiModel(),
+                saved.isAiGenerated(), saved.isFallbackUsed(),
+                saved.isNeedsHumanReview());
 
         return new StartEvaluationResp(
                 c.getId(), saved.getId(), saved.getReportNo(),
-                grade.getCode(), conclusion.getCode(), score, saved.getModelVersion()
+                result.grade().getCode(), result.conclusion().getCode(),
+                result.score(), saved.getModelVersion()
         );
-    }
-
-    private AiGradeEnum pickGrade(long seed) {
-        int mod = (int) (Math.abs(seed) % 4);
-        return switch (mod) {
-            case 0 -> AiGradeEnum.A;
-            case 1 -> AiGradeEnum.B;
-            case 2 -> AiGradeEnum.C;
-            default -> AiGradeEnum.D;
-        };
-    }
-
-    private AiConclusionEnum pickConclusion(long seed) {
-        int mod = (int) (Math.abs(seed) % 5);
-        return switch (mod) {
-            case 0 -> AiConclusionEnum.STRONGLY_RECOMMEND;
-            case 1 -> AiConclusionEnum.RECOMMEND;
-            case 2 -> AiConclusionEnum.CAUTIOUS_RECOMMEND;
-            case 3 -> AiConclusionEnum.NOT_RECOMMEND_YET;
-            default -> AiConclusionEnum.NOT_RECOMMEND;
-        };
-    }
-
-    private RiskLevelEnum pickRisk(long seed) {
-        int mod = (int) (Math.abs(seed) % 5);
-        return switch (mod) {
-            case 0 -> RiskLevelEnum.LOW;
-            case 1 -> RiskLevelEnum.LOW_MID;
-            case 2 -> RiskLevelEnum.MID;
-            case 3 -> RiskLevelEnum.MID_HIGH;
-            default -> RiskLevelEnum.HIGH;
-        };
     }
 
     private CandidateEntity mustGet(Long id) {
@@ -250,10 +236,16 @@ public class CandidateServiceImpl implements CandidateService {
     }
 
     private static String serializeRadar(java.util.Map<String, Integer> radar) {
+        if (radar == null || radar.isEmpty()) return "{}";
         try {
             return MAPPER.writeValueAsString(radar);
         } catch (JsonProcessingException ex) {
             return "{}";
         }
+    }
+
+    private static String truncateErrorSummary(String s) {
+        if (s == null) return null;
+        return s.length() > 250 ? s.substring(0, 250) : s;
     }
 }

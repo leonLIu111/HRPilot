@@ -16,32 +16,25 @@ import org.springframework.stereotype.Component;
  * Phase 12B: 运行期失败兜底。
  *
  * 策略：
- * - {@code fallback-to-mock=true}：调 {@link MockAiService} 走同一次请求的逻辑，
- *   并在日志 warn 标记 aiErrorSummary（调用方可以选择合并到响应，但前端 DTO 暂未新增字段；
- *   12C 会把兜底标记写进 entity）。
- * - {@code fallback-to-mock=false}：抛 {@link BizException(BIZ_ERROR, "AI 服务暂不可用，请稍后重试")}，
- *   HTTP 200 + 业务码，前端可展示，不白屏。
+ * - {@code fallback-to-mock=true}：现场 {@code new MockAiService()} 走同一次请求逻辑；
+ *   这样该类在 deepseek 模式下不依赖任何 Mock Bean 注入，启动不冲突。
+ * - {@code fallback-to-mock=false}：抛 {@link BizException(BIZ_ERROR, "AI 服务暂不可用，请稍后重试")}。
  *
- * 注意：
- * - 不接受任何模型原始输出作为兜底输入，绝不把内容风险放大；
- * - 不修改 MockAiService 的行为（依然是关键词字典）。
+ * 不做的事：
+ * - 不持有 MockAiService Bean 引用（避免 provider=deepseek 模式下启动失败）；
+ * - 不依赖模型原始输出作为兜底输入。
  */
 @Component
 public class AiFallbackHandler {
 
     private static final Logger log = LoggerFactory.getLogger(AiFallbackHandler.class);
 
-    private final MockAiService mockAiService;
     private final AiProperties props;
 
-    public AiFallbackHandler(MockAiService mockAiService, AiProperties props) {
-        this.mockAiService = mockAiService;
+    public AiFallbackHandler(AiProperties props) {
         this.props = props;
     }
 
-    /**
-     * analyze-description 失败时调用。
-     */
     public AnalyzeDescriptionResp handleAnalyzeFailure(AnalyzeDescriptionReq request,
                                                       Throwable throwable,
                                                       AiContentFilter.FilterDecision decision) {
@@ -49,7 +42,7 @@ public class AiFallbackHandler {
         log.warn("DeepSeek analyze-description fallback: reason={}, fallback-to-mock={}",
                 summary, props.isFallbackToMock());
         if (props.isFallbackToMock()) {
-            return mockAiService.analyzeDescription(request);
+            return new MockAiService().analyzeDescription(request);
         }
         throw new BizException(ErrorCode.BIZ_ERROR,
                 "AI 服务暂不可用，请稍后重试：" + summary);
@@ -62,7 +55,7 @@ public class AiFallbackHandler {
         log.warn("DeepSeek fill-form fallback: reason={}, fallback-to-mock={}",
                 summary, props.isFallbackToMock());
         if (props.isFallbackToMock()) {
-            return mockAiService.fillForm(request);
+            return new MockAiService().fillForm(request);
         }
         throw new BizException(ErrorCode.BIZ_ERROR,
                 "AI 服务暂不可用，请稍后重试：" + summary);

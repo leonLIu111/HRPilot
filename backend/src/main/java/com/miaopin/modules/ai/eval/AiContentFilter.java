@@ -34,7 +34,7 @@ public class AiContentFilter {
 
     private final List<Rule> sensitiveRules = List.of(
             new Rule("年龄",
-                    Pattern.compile("(年龄\\s*\\d+\\s*岁\\s*(?:到|至|—|-|~)?\\s*\\d*\\s*岁?)")),
+                    Pattern.compile("年龄\\s*\\d+\\s*(?:[-—到至~]\\s*\\d+)?\\s*岁?")),
             new Rule("性别",
                     Pattern.compile("(?:限|仅限|要求|只收)\\s*(?:男|女)|(?:男生|女生|男女不限)")),
             new Rule("民族",

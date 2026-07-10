@@ -11,6 +11,7 @@ import styles from './JobFormModal.module.css';
 export interface JobFormModalProps {
   open: boolean;
   submitting?: boolean;
+  isEdit?: boolean;
   initial?: Partial<JobCreatePayload>;
   onCancel: () => void;
   onSubmit: (values: JobCreatePayload) => void;
@@ -29,7 +30,7 @@ interface FormShape {
   jobRequirement: string;
 }
 
-export function JobFormModal({ open, submitting, initial, onCancel, onSubmit }: JobFormModalProps) {
+export function JobFormModal({ open, submitting, isEdit, initial, onCancel, onSubmit }: JobFormModalProps) {
   const [form] = Form.useForm<FormShape>();
 
   useEffect(() => {
@@ -88,12 +89,12 @@ export function JobFormModal({ open, submitting, initial, onCancel, onSubmit }: 
 
   return (
     <Modal
-      title={initial?.title ? '编辑岗位' : '新建岗位'}
+      title={isEdit ? '编辑岗位' : '新建岗位'}
       open={open}
       onCancel={onCancel}
       onOk={handleOk}
       confirmLoading={submitting}
-      okText={initial?.title ? '保存' : '创建'}
+      okText={isEdit ? '保存' : '创建'}
       cancelText="取消"
       width={720}
       destroyOnClose

@@ -55,7 +55,14 @@ public final class ReportConverter {
                 parseTips(e.getAnalysisJson()),
                 e.getStatus().getCode(),
                 e.getModelVersion(),
-                com.miaopin.modules.ai.util.AiDisclaimer.TEXT
+                com.miaopin.modules.ai.util.AiDisclaimer.TEXT,
+                /* ====== Phase 12C ====== */
+                e.getAiProvider(),
+                e.getAiModel(),
+                e.isAiGenerated(),
+                e.isFallbackUsed(),
+                e.isNeedsHumanReview(),
+                e.getAiErrorSummary()
         );
     }
 

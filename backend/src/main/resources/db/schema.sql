@@ -105,6 +105,12 @@ CREATE TABLE miaopin_ai_evaluation_report (
     analysis_json TEXT NOT NULL,
     status VARCHAR(20) NOT NULL,
     model_version VARCHAR(20) NOT NULL,
+    ai_provider VARCHAR(32),
+    ai_model VARCHAR(64),
+    ai_generated BOOLEAN NOT NULL DEFAULT FALSE,
+    fallback_used BOOLEAN NOT NULL DEFAULT FALSE,
+    needs_human_review BOOLEAN NOT NULL DEFAULT TRUE,
+    ai_error_summary VARCHAR(255),
     created_at TIMESTAMP NOT NULL,
     updated_at TIMESTAMP NOT NULL,
     deleted BOOLEAN NOT NULL DEFAULT FALSE

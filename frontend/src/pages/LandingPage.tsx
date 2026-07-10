@@ -74,7 +74,7 @@ export function LandingPage() {
         </nav>
         <div className={styles.headerRight}>
           <button className={styles.langBtn}>中 / EN</button>
-          <button className={styles.loginBtn}>登录</button>
+          <button className={styles.loginBtn} onClick={() => navigate('/login')}>登录</button>
         </div>
       </header>
 
@@ -103,7 +103,7 @@ export function LandingPage() {
           <div className={styles.ctaRow}>
             <button
               className={styles.ctaPrimary}
-              onClick={() => navigate('/app/dashboard')}
+              onClick={() => navigate('/login')}
             >
               开启秒聘
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none">

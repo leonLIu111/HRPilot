@@ -63,6 +63,21 @@ logs/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# ===========================
+# Phase 12: 真实 AI 配置与本地密钥
+# ---------------------------
+# 本地真正的 AI Key 应放在 application-local.yml 之类不入 Git 的文件里；
+# application-dev.yml 与 application-prod.yml 只放占位 / 注释，不放明文 Key。
+# ---------------------------
+**/application-local.yml
+**/application-local.*.yml
+
+# H2 / 本地运行时数据库文件（不入库；历史遗留用 git rm --cached 移除）
+*.mv.db
+*.lock.db
+*.trace.db
+/data/
 pnpm-debug.log*
 lerna-debug.log*
 

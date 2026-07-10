@@ -1,0 +1,17 @@
+# Phase 12: 本地真实 AI 配置示例（不入 git）。
+# 复制本文件为 application-local.yml，填入真实 Key，勿提交。
+# Spring Boot 启动时会自动加载 application-local.yml（优先级最高）。
+
+spring:
+  ai:
+    dashscope:
+      api-key: sk-real-key-here
+      chat:
+        options:
+          model: deepseek-v3    # 想跑 R1 时改成 deepseek-r1
+
+miaopin:
+  ai:
+    provider: deepseek
+    fallback-to-mock: true
+    timeout-seconds: 30

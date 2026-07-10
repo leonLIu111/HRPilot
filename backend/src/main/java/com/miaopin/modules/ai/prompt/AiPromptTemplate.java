@@ -3,6 +3,7 @@ package com.miaopin.modules.ai.prompt;
 import com.miaopin.modules.ai.dto.AiTagResp;
 import com.miaopin.modules.ai.dto.AnalyzeDescriptionReq;
 import com.miaopin.modules.ai.dto.FillFormReq;
+import com.miaopin.modules.ai.eval.EvaluationRequest;
 
 import java.util.List;
 
@@ -139,5 +140,78 @@ public final class AiPromptTemplate {
         }
         sb.append(']');
         return sb.toString();
+    }
+
+    /* ---------------- Candidate evaluation (Phase 12C) ---------------- */
+
+    private static final String CANDIDATE_USER_TEMPLATE = """
+            候选人简表：
+            - 姓名：%s
+            - 联系方式：%s
+
+            目标岗位：
+            - 岗位名称：%s
+            - 岗位类别：%s
+            - 岗位描述：%s
+            - 岗位要求：%s
+
+            简历摘要（来自招聘系统，非原文）：
+            ---
+            %s
+            ---
+
+            请按 SYSTEM_RULES 输出严格 JSON，且 JSON 末尾包含免责声明字符串：
+
+            {
+              "overallScore": 0-100,
+              "grade": "A|B|C|D",
+              "recommendation": "STRONGLY_RECOMMEND|RECOMMEND|CAUTIOUS_RECOMMEND|NOT_RECOMMEND_YET|NOT_RECOMMEND",
+              "matchSummary": string,
+              "competencyScores": {
+                "skillMatch": 0-100,
+                "experienceMatch": 0-100,
+                "communication": 0-100,
+                "stability": 0-100,
+                "cultureFit": 0-100
+              },
+              "advantages": [string],
+              "risks": [string],
+              "interviewSuggestions": [string],
+              "radar": {
+                "经验匹配": 0-100,
+                "岗位技能": 0-100,
+                "数据分析能力": 0-100,
+                "团队管理": 0-100,
+                "业务理解": 0-100,
+                "文化匹配": 0-100
+              },
+              "needsHumanReview": true,
+              "reasonIfUncertain": string
+            }
+
+            严禁输出：
+            - 任何"必须录用 / 必须淘汰 / 立即发 offer / 建议直接淘汰"等绝对结论；
+            - 任何基于敏感属性的评价（年龄 / 性别 / 民族 / 婚育 / 宗教 / 健康 / 残障 / 政治倾向 等）；
+            - 任何简历中未出现的工作经历 / 项目 / 奖项。
+            简历信息不足时必须 needsHumanReview=true，并在 reasonIfUncertain 中写明 "信息不足，需面试确认"。
+            """;
+
+    public static String buildCandidateEvaluationPrompt(EvaluationRequest request) {
+        if (request == null) {
+            throw new IllegalArgumentException("EvaluationRequest 不能为空");
+        }
+        return CANDIDATE_USER_TEMPLATE.formatted(
+                safe(request.candidateName()),
+                safe(request.contact()),
+                safe(request.jobName()),
+                safe(request.jobCategory()),
+                safe(request.jobDescription()),
+                safe(request.jobRequirement()),
+                safe(request.resumeSummary())
+        );
+    }
+
+    private static String safe(String s) {
+        return s == null ? "" : s;
     }
 }

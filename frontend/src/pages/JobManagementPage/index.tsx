@@ -45,10 +45,13 @@ export function JobManagementPage() {
     staleTime: 30_000,
   });
 
+  // Detail data is shared by the detail drawer (view) and the edit modal.
+  // When editing, fetch by editId; otherwise by detailId (view drawer).
+  const activeJobId = formOpen && editId != null ? editId : detailId;
   const detailQ = useQuery({
-    queryKey: ['jobs', 'detail', detailId],
-    queryFn: () => jobApi.getDetail(detailId!),
-    enabled: detailOpen && detailId != null,
+    queryKey: ['jobs', 'detail', activeJobId],
+    queryFn: () => jobApi.getDetail(activeJobId!),
+    enabled: activeJobId != null && (detailOpen || formOpen),
     staleTime: 30_000,
   });
 
@@ -118,6 +121,10 @@ export function JobManagementPage() {
     setEditId(id);
     setFormOpen(true);
   };
+  const onManualCreate = () => {
+    setEditId(null);
+    setFormOpen(true);
+  };
   const onDelete = (id: number) => deleteMut.mutate(id);
 
   const onBatchDelete = () => {
@@ -171,7 +178,7 @@ export function JobManagementPage() {
           >
             批量删除{selectedRowKeys.length > 0 ? ` (${selectedRowKeys.length})` : ''}
           </Button>
-          <NewJobDropdown />
+          <NewJobDropdown onManualCreate={onManualCreate} />
         </div>
       }
     >
@@ -200,7 +207,7 @@ export function JobManagementPage() {
                 </span>
               }
             >
-              <NewJobDropdown />
+              <NewJobDropdown onManualCreate={onManualCreate} />
             </Empty>
           </div>
         ) : (
@@ -223,6 +230,7 @@ export function JobManagementPage() {
 
       <JobFormModal
         open={formOpen}
+        isEdit={editId != null}
         submitting={createMut.isPending || updateMut.isPending}
         onCancel={() => {
           setFormOpen(false);

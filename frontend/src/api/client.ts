@@ -16,10 +16,11 @@ import axios, {
   type InternalAxiosRequestConfig,
 } from 'axios';
 import { message } from 'antd';
-import { ApiError } from './types';
+import { ApiError, ApiErrorCode } from './types';
 import type { ApiResponse } from './types';
 
 const TRACE_ID_KEY = 'miaopin-trace-id';
+export const AUTH_UNAUTHORIZED_EVENT = 'miaopin:unauthorized';
 
 function genTraceId(): string {
   return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
@@ -28,6 +29,10 @@ function genTraceId(): string {
 const http: AxiosInstance = axios.create({
   baseURL: '/api/v1',
   timeout: 15000,
+  withCredentials: true,
+  withXSRFToken: true,
+  xsrfCookieName: 'XSRF-TOKEN',
+  xsrfHeaderName: 'X-XSRF-TOKEN',
   headers: { 'Content-Type': 'application/json' },
 });
 
@@ -55,7 +60,12 @@ http.interceptors.response.use(
       const code = body?.code ?? err.response.status;
       const msg = body?.message ?? err.message ?? 'request failed';
       const apiErr = new ApiError(msg, code, body?.traceId, err.response.status);
-      if (apiErr.code !== 20001) {
+      const requestUrl = err.config?.url ?? '';
+      const isAuthRequest = requestUrl.includes('/auth/login') || requestUrl.includes('/auth/me');
+      if (apiErr.code === ApiErrorCode.UNAUTHORIZED && !isAuthRequest) {
+        window.dispatchEvent(new Event(AUTH_UNAUTHORIZED_EVENT));
+      }
+      if (!isAuthRequest && apiErr.code !== ApiErrorCode.NOT_FOUND) {
         message.error(msg);
       }
       return Promise.reject(apiErr);

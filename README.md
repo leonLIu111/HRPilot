@@ -62,12 +62,36 @@ cd frontend && npm run dev
 | URL | 说明 |
 |---|---|
 | http://localhost:5173 | 前端 Vite dev |
+| http://localhost:5173/login | 个人版管理员登录 |
 | http://localhost:5173/app/dashboard | Dashboard 占位页（调 `/api/v1/demo/health`） |
 | http://localhost:8080/api/v1/demo/health | 后端占位健康检查（返回 R 信封） |
 | http://localhost:8080/actuator/health | Spring Boot Actuator |
 | http://localhost:8080/swagger-ui.html | OpenAPI UI |
 | http://localhost:8080/v3/api-docs | OpenAPI JSON |
 | http://localhost:8080/h2-console | H2 控制台（dev only） |
+
+## 个人版登录
+
+当前版本提供单管理员真实登录，使用服务端 Session、HttpOnly Cookie、CSRF 防护和可选的 7 天 remember-me Cookie。`/app/*` 页面与 `/api/v1/**` 业务接口都需要登录；暂不包含企业租户、成员管理、注册、找回密码和复杂角色权限。
+
+本地开发默认凭证：
+
+```text
+账号：admin
+密码：miaopin-local-123
+```
+
+公网或生产部署前必须通过环境变量替换默认值：
+
+```bash
+export MIAOPIN_ADMIN_USERNAME='your-admin-name'
+export MIAOPIN_ADMIN_PASSWORD='use-a-strong-password'
+export MIAOPIN_ADMIN_DISPLAY_NAME='个人管理员' # 可选
+export MIAOPIN_AUTH_REMEMBER_KEY='use-a-long-random-signing-key'
+export MIAOPIN_AUTH_REMEMBER_SECONDS='604800'   # 可选，默认 7 天
+```
+
+生产 profile 会强制使用 Secure Cookie，因此部署入口需要 HTTPS。管理员密码和 remember-me 签名密钥不得提交到仓库。
 
 ## 验证
 

@@ -26,7 +26,20 @@ logging:
 
 # Phase 12A: prod profile 默认 mock；可被环境变量切到 deepseek。
 miaopin:
+  auth:
+    username: ${MIAOPIN_ADMIN_USERNAME:admin}
+    password: ${MIAOPIN_ADMIN_PASSWORD}
+    display-name: ${MIAOPIN_ADMIN_DISPLAY_NAME:个人管理员}
+    remember-key: ${MIAOPIN_AUTH_REMEMBER_KEY}
+    remember-seconds: ${MIAOPIN_AUTH_REMEMBER_SECONDS:604800}
+    secure-cookie: true
   ai:
     provider: ${MIAOPIN_AI_PROVIDER:mock}
     fallback-to-mock: ${MIAOPIN_AI_FALLBACK:true}
     timeout-seconds: ${MIAOPIN_AI_TIMEOUT:30}
+
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true

@@ -1,6 +1,7 @@
-import { Avatar, Badge, Button, Input, Tooltip } from 'antd';
-import { BellOutlined, SearchOutlined, QuestionCircleOutlined } from '@ant-design/icons';
-import { useLocation } from 'react-router-dom';
+import { Avatar, Badge, Button, Dropdown, Input, Tooltip, type MenuProps } from 'antd';
+import { BellOutlined, SearchOutlined, QuestionCircleOutlined, LogoutOutlined } from '@ant-design/icons';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useAuthStore } from '@/stores/authStore';
 import styles from './TopHeader.module.css';
 
 const ROUTE_TITLE: Record<string, string> = {
@@ -22,7 +23,24 @@ function resolveTitle(pathname: string): string {
 
 export function TopHeader() {
   const location = useLocation();
+  const navigate = useNavigate();
   const title = resolveTitle(location.pathname);
+  const user = useAuthStore((state) => state.user);
+  const signOut = useAuthStore((state) => state.signOut);
+  const avatarLabel = user?.displayName.trim().slice(0, 2) || 'AI';
+
+  const userMenu: MenuProps['items'] = [
+    {
+      key: 'logout',
+      danger: true,
+      icon: <LogoutOutlined />,
+      label: '退出登录',
+      onClick: async () => {
+        await signOut();
+        navigate('/login', { replace: true });
+      },
+    },
+  ];
 
   return (
     <header className={styles.root}>
@@ -51,15 +69,17 @@ export function TopHeader() {
             <Button type="text" icon={<BellOutlined />} />
           </Badge>
         </Tooltip>
-        <div className={styles.user}>
-          <Avatar size={32} style={{ background: 'var(--color-brand-500)', fontWeight: 600 }}>
-            HR
-          </Avatar>
-          <div className={styles.userMeta}>
-            <div className={styles.userName}>林招聘</div>
-            <div className={styles.userRole}>招聘经理</div>
-          </div>
-        </div>
+        <Dropdown menu={{ items: userMenu }} trigger={['click']} placement="bottomRight">
+          <button type="button" className={styles.user} aria-label="打开用户菜单">
+            <Avatar size={32} style={{ background: 'var(--color-brand-500)', fontWeight: 600 }}>
+              {avatarLabel}
+            </Avatar>
+            <div className={styles.userMeta}>
+              <div className={styles.userName}>{user?.displayName || '个人管理员'}</div>
+              <div className={styles.userRole}>个人管理员</div>
+            </div>
+          </button>
+        </Dropdown>
       </div>
     </header>
   );

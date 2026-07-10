@@ -1,0 +1,144 @@
+.quickStartLead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.quickStartKicker {
+  flex: 0 0 auto;
+  color: var(--color-brand-600);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.quickStartLead p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: right;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  min-width: 0;
+}
+
+.stepMarker {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  width: 34px;
+}
+
+.stepMarker > span {
+  color: var(--color-brand-600);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.stepIcon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  margin-top: 8px;
+  place-items: center;
+  border: 1px solid var(--color-brand-100);
+  border-radius: 10px;
+  background: var(--color-brand-50);
+  color: var(--color-brand-600);
+  font-size: 16px;
+}
+
+.stepContent {
+  min-width: 0;
+}
+
+.stepContent h3,
+.faqQuestion {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.stepContent p,
+.faqAnswer {
+  margin: 8px 0 14px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.stepContent :global(.ant-btn) {
+  padding-inline: 0;
+}
+
+.stepContent :global(.ant-btn-primary) {
+  padding-inline: 14px;
+}
+
+.sectionGap {
+  height: 24px;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faqAnswer {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+
+@media (max-width: 960px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .stepMarker::after {
+    position: absolute;
+    top: 54px;
+    bottom: -22px;
+    width: 1px;
+    background: var(--color-brand-100);
+    content: '';
+  }
+
+  .step:last-child .stepMarker::after {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .quickStartLead {
+    display: block;
+    margin-bottom: 24px;
+  }
+
+  .quickStartLead p {
+    margin-top: 6px;
+    text-align: left;
+  }
+}

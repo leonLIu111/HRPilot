@@ -22,13 +22,15 @@ spring:
       schema-locations: classpath:db/schema.sql
       data-locations: classpath:db/data.sql
       continue-on-error: false
-  # Phase 12A: dev profile 默认 mock；通过环境变量可切到 deepseek（须 AI_DASHSCOPE_API_KEY）。
+  # Phase 12: dev profile 直接接通 deepseek。
+  # provider / fallback / timeout 写在 yml；真实 API Key 放 application-local.yml
+  # （被 .gitignore 忽略，参考 application-local.yml.example），勿提交明文 Key。
   ai:
     dashscope:
       api-key: ${AI_DASHSCOPE_API_KEY:}
       chat:
         options:
-          model: ${MIAOPIN_AI_DEEPSEEK_MODEL:deepseek-v3}
+          model: deepseek-v4-flash          # 想跑 R1 时改成 deepseek-r1
 
 logging:
   level:
@@ -36,9 +38,9 @@ logging:
     org.springframework.web: INFO
     org.hibernate.SQL: WARN
 
-# Phase 12A: dev profile 默认 mock；可被环境变量切到 deepseek。
+# Phase 12A: dev profile 直接用 deepseek；不再走环境变量切。
 miaopin:
   ai:
-    provider: ${MIAOPIN_AI_PROVIDER:mock}
-    fallback-to-mock: ${MIAOPIN_AI_FALLBACK:true}
-    timeout-seconds: ${MIAOPIN_AI_TIMEOUT:30}
+    provider: deepseek
+    fallback-to-mock: true
+    timeout-seconds: 30

@@ -31,6 +31,13 @@ spring:
 
 miaopin:
   version: 0.1.0
+  auth:
+    username: ${MIAOPIN_ADMIN_USERNAME:admin}
+    password: ${MIAOPIN_ADMIN_PASSWORD:miaopin-local-123}
+    display-name: ${MIAOPIN_ADMIN_DISPLAY_NAME:个人管理员}
+    remember-key: ${MIAOPIN_AUTH_REMEMBER_KEY:miaopin-local-remember-key-change-before-deploy}
+    remember-seconds: ${MIAOPIN_AUTH_REMEMBER_SECONDS:604800}
+    secure-cookie: ${MIAOPIN_AUTH_COOKIE_SECURE:false}
   ai:
     # Phase 12A: AI Provider 切换。
     # mock（默认 / 无 Key 也能跑）| deepseek（必须 AI_DASHSCOPE_API_KEY）
@@ -44,6 +51,10 @@ server:
   port: 8080
   servlet:
     context-path: /
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
 
 springdoc:
   api-docs:
